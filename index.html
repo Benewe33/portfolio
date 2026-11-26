@@ -97,13 +97,24 @@
   .sub-t{font-size:15px;color:var(--muted);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 
   /* about */
-  .about{display:grid;grid-template-columns:1.5fr 1fr;gap:60px}
-  .about p{margin-bottom:18px;font-size:20px}
-  .about p:last-child{margin:0}
+  .about{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:start}
+  .about .txt p{margin-bottom:18px;font-size:20px}
+  .about .txt p:last-of-type{margin-bottom:34px}
+  .pn{border:1px solid var(--text);background:var(--bg2);padding:18px}
+  .pn-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--text)}
+  .pn-l{font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+  .seg{display:flex;border:1px solid var(--text)}
+  .seg button{border:0;background:transparent;width:38px;height:34px;font-size:15px;color:var(--text);transition:.2s}
+  .seg button.on{background:var(--text);color:var(--bg)}
+  .seg button:not(.on):hover{background:var(--hover)}
+  .pn-s{display:flex;justify-content:center;padding:26px 0 18px}
+  .oval{width:290px;height:390px;border-radius:50%;border:12px solid var(--line);overflow:hidden;background:var(--bg)}
+  .oval img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+  .pn-c{font-size:16px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:12px}
   .dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
   .dl dt{color:var(--muted);font-size:16px}
   .dl dd{font-size:18px}
-  @media(max-width:820px){.about{grid-template-columns:1fr;gap:34px}}
+  @media(max-width:900px){.about{grid-template-columns:1fr;gap:34px}.pn{max-width:420px}}
 
   /* experience */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:60px}
@@ -301,19 +312,26 @@
   <div class="wrap">
     <div class="sh rv"><div class="num">01</div><div><h2><span class="fr">Entre laboratoire et code.</span><span class="en">Between the lab and the code.</span></h2><p class="lede"><span class="fr">Un parcours scientifique devenu entrepreneuriat technologique.</span><span class="en">A scientific path turned into technology entrepreneurship.</span></p></div></div>
     <div class="about">
-      <div class="rv">
-        <p class="fr">Béninois installé en Chine depuis 2018, je suis fondateur et CEO de Bénin Digital Hub SARL, une entreprise de transformation digitale centrée sur la HealthTech, l'EdTech et les infrastructures numériques.</p>
-        <p class="en">A Beninese based in China since 2018, I am the founder and CEO of Bénin Digital Hub SARL, a digital transformation company focused on HealthTech, EdTech and digital infrastructure.</p>
-        <p class="fr">Formé aux sciences biologiques et biomédicales, développeur full-stack autodidacte, je conçois et réalise moi-même des plateformes qui partent du terrain, des données et des usages réels.</p>
-        <p class="en">Trained in biological and biomedical sciences and a self-taught full-stack developer, I design and build platforms that start from the field, the data and real usage.</p>
+      <div class="pn rv">
+        <div class="pn-h"><span class="pn-l">Portrait</span><div class="seg" id="seg"><button class="on" data-k="0">01</button><button data-k="1">02</button><button data-k="2">03</button></div></div>
+        <div class="pn-s"><div class="oval"><img id="pimg" src="img/portrait.jpg" alt="Eboun Benjamin EWEDJE" style="object-position:50% 18%"></div></div>
+        <div class="pn-c" id="pcap"></div>
       </div>
-      <dl class="dl rv d2">
-        <div><dt><span class="fr">Basé à</span><span class="en">Based in</span></dt><dd>Guangzhou, <span class="fr">Chine</span><span class="en">China</span></dd></div>
-        <div><dt><span class="fr">Langues</span><span class="en">Languages</span></dt><dd><span class="fr">Français, anglais, chinois</span><span class="en">French, English, Chinese</span></dd></div>
-        <div><dt><span class="fr">Entreprise</span><span class="en">Company</span></dt><dd>Bénin Digital Hub</dd></div>
-        <div><dt><span class="fr">Profil</span><span class="en">Profile</span></dt><dd><span class="fr">Développeur full-stack</span><span class="en">Full-stack developer</span></dd></div>
-        <div><dt><span class="fr">Recherche</span><span class="en">Research</span></dt><dd><span class="fr">Aquaculture</span><span class="en">Aquaculture</span></dd></div>
-      </dl>
+      <div>
+        <div class="txt rv">
+          <p class="fr">Béninois installé en Chine depuis 2018, je suis fondateur et CEO de Bénin Digital Hub SARL, une entreprise de transformation digitale centrée sur la HealthTech, l'EdTech et les infrastructures numériques.</p>
+          <p class="en">A Beninese based in China since 2018, I am the founder and CEO of Bénin Digital Hub SARL, a digital transformation company focused on HealthTech, EdTech and digital infrastructure.</p>
+          <p class="fr">Formé aux sciences biologiques et biomédicales, développeur full-stack autodidacte, je conçois et réalise moi-même des plateformes qui partent du terrain, des données et des usages réels.</p>
+          <p class="en">Trained in biological and biomedical sciences and a self-taught full-stack developer, I design and build platforms that start from the field, the data and real usage.</p>
+        </div>
+        <dl class="dl rv d2">
+          <div><dt><span class="fr">Basé à</span><span class="en">Based in</span></dt><dd>Guangzhou, <span class="fr">Chine</span><span class="en">China</span></dd></div>
+          <div><dt><span class="fr">Langues</span><span class="en">Languages</span></dt><dd><span class="fr">Français, anglais, chinois</span><span class="en">French, English, Chinese</span></dd></div>
+          <div><dt><span class="fr">Entreprise</span><span class="en">Company</span></dt><dd>Bénin Digital Hub</dd></div>
+          <div><dt><span class="fr">Profil</span><span class="en">Profile</span></dt><dd><span class="fr">Développeur full-stack</span><span class="en">Full-stack developer</span></dd></div>
+          <div><dt><span class="fr">Recherche</span><span class="en">Research</span></dt><dd><span class="fr">Aquaculture</span><span class="en">Aquaculture</span></dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -755,6 +773,25 @@
     setTimeout(function(){ state = 'fall'; }, 500);
     requestAnimationFrame(function(t){ last = t; step(t); });
   })();
+
+  /* ---- panneau portrait ---- */
+  var PT = [
+    {src:'img/portrait.jpg', pos:'50% 18%', c:['Portrait','Portrait']},
+    {src:'img/lab.jpg', pos:'45% 25%', c:['Au laboratoire','In the lab']},
+    {src:'img/suit.jpg', pos:'50% 35%', c:['En déplacement','On the move']}
+  ];
+  var pk = 0, pimg = document.getElementById('pimg'), pcap = document.getElementById('pcap');
+  PT.forEach(function(x){ var i = new Image(); i.src = x.src; });
+  function showPortrait(k){
+    pk = k; var x = PT[k];
+    pimg.style.opacity = 0;
+    setTimeout(function(){ pimg.src = x.src; pimg.style.objectPosition = x.pos; pimg.style.opacity = 1; }, 180);
+    pcap.textContent = L(x.c);
+    document.querySelectorAll('#seg button').forEach(function(bt){ bt.classList.toggle('on', +bt.dataset.k === k); });
+  }
+  document.getElementById('seg').addEventListener('click', function(e){ var bt = e.target.closest('button'); if(bt) showPortrait(+bt.dataset.k); });
+  document.getElementById('lang').addEventListener('click', function(){ pcap.textContent = L(PT[pk].c); });
+  pcap.textContent = L(PT[0].c);
 
   renderProjects();
   renderGallery();
