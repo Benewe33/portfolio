@@ -266,7 +266,7 @@
       <div class="tools">
         <button class="ib" id="theme" aria-label="Thème clair / sombre"><svg class="i"><use href="#i-moon"/></svg></button>
         <button class="ib" id="lang" aria-label="Langue / Language">EN</button>
-        <button class="cvbtn" id="cv">CV <svg class="i"><use href="#i-dl"/></svg></button>
+        <a class="cvbtn" id="cv" href="CV_EWEDJE_Eboun_Benjamin.pdf" download>CV <svg class="i"><use href="#i-dl"/></svg></a>
       </div>
     </div>
   </div>
@@ -282,7 +282,7 @@
       <p class="sub rv d2"><span class="fr">J'explore l'intersection de l'intelligence artificielle, de la santé numérique, des sciences biologiques et de l'innovation.</span><span class="en">I work at the intersection of artificial intelligence, digital health, biological sciences and innovation.</span></p>
       <div class="ctas rv d3">
         <a class="btn p" href="#projects"><span class="fr">Voir mes projets</span><span class="en">See my work</span></a>
-        <button class="lnk" id="cv2"><span class="fr">Télécharger le CV</span><span class="en">Download CV</span> <svg class="i"><use href="#i-dl"/></svg></button>
+        <a class="lnk" id="cv2" href="CV_EWEDJE_Eboun_Benjamin.pdf" download><span class="fr">Télécharger le CV</span><span class="en">Download CV</span> <svg class="i"><use href="#i-dl"/></svg></a>
       </div>
       <dl class="facts rv d3">
         <div><dt><span class="fr">Basé à</span><span class="en">Based in</span></dt><dd>Guangzhou, <span class="fr">Chine</span><span class="en">China</span></dd></div>
@@ -420,7 +420,7 @@
     <div class="cl rv">
       <a class="btn s" href="https://github.com/Benewe33"><svg class="i"><use href="#i-gh"/></svg> GitHub</a>
       <a class="btn s" href="https://benindigitalhub.tech"><svg class="i"><use href="#i-globe"/></svg> Bénin Digital Hub</a>
-      <button class="btn p" id="cv3"><span class="fr">Télécharger le CV</span><span class="en">Download CV</span> <svg class="i"><use href="#i-dl"/></svg></button>
+      <a class="btn p" id="cv3" href="CV_EWEDJE_Eboun_Benjamin.pdf" download><span class="fr">Télécharger le CV</span><span class="en">Download CV</span> <svg class="i"><use href="#i-dl"/></svg></a>
     </div>
   </div>
 </section>
@@ -659,20 +659,6 @@
   var saved = null; try{ saved = localStorage.getItem('eb-theme'); }catch(e){}
   if(saved) setTheme(saved);
   tb.addEventListener('click', function(){ setTheme(b.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
-
-  /* ---- CV ---- */
-  var toast = document.getElementById('toast'), tt;
-  function say(){
-    toast.textContent = lang === 'fr' ? 'Le CV sera disponible prochainement.' : 'The CV will be available soon.';
-    toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
-  }
-  ['cv','cv2','cv3'].forEach(function(id){ document.getElementById(id).addEventListener('click', say); });
-
-  /* ---- apparition ---- */
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
-    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-  }); }, {threshold:.1});
-  document.querySelectorAll('.rv').forEach(function(n){ io.observe(n); });
 
   /* ---- progression, menu actif, retour en haut ---- */
   var prog = document.getElementById('progress'), up = document.getElementById('up');
