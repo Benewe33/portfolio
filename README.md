@@ -3,14 +3,17 @@
 Portfolio personnel de Eboun Benjamin EWEDJE : Founder, Researcher & Innovator.
 Fondateur et CEO de Bénin Digital Hub.
 
-Site statique (un seul `index.html` + dossier `img/`), sans dépendance ni étape de build.
-Bilingue FR/EN, mode sombre et clair.
+Site statique, sans dépendance ni étape de build. Bilingue FR/EN, mode sombre et clair.
 
 ## Structure
 
 ```
-index.html   page unique (styles et scripts inclus)
-img/         photos, logos et visuels des projets
+index.html                    page unique (styles inclus)
+assets/app.js                 script du site
+img/                          photos, logos et visuels des projets
+CV_EWEDJE_Eboun_Benjamin.pdf  CV téléchargeable (boutons « CV »)
+vercel.json                   en-têtes de sécurité
+.well-known/security.txt      contact sécurité
 ```
 
 ## Lancer en local
@@ -30,10 +33,7 @@ puis http://localhost:8000
 
 ## Remplacer le CV
 
-Le bouton « CV » affiche pour l'instant un message de maquette. Pour le brancher, ajouter le PDF dans le dépôt
-(par exemple `cv/Eboun-Benjamin-EWEDJE-CV.pdf`) puis remplacer le message par un lien `<a href="cv/..." download>`.
-
-© 2026 Eboun Benjamin EWEDJE
+Remplacer le fichier `CV_EWEDJE_Eboun_Benjamin.pdf` par la nouvelle version (même nom), puis pousser sur `main`.
 
 ## Sécurité
 
