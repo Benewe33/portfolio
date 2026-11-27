@@ -660,6 +660,13 @@
   if(saved) setTheme(saved);
   tb.addEventListener('click', function(){ setTheme(b.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
 
+  /* ---- apparition ---- */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }); }, {threshold:.1});
+  document.querySelectorAll('.rv').forEach(function(n){ io.observe(n); });
+  setTimeout(function(){ document.querySelectorAll('.rv:not(.in)').forEach(function(n){ var r = n.getBoundingClientRect(); if(r.top < innerHeight && r.bottom > 0) n.classList.add('in'); }); }, 1200);
+
   /* ---- progression, menu actif, retour en haut ---- */
   var prog = document.getElementById('progress'), up = document.getElementById('up');
   var links = document.querySelectorAll('.menu a.l'), secs = ['about','projects','research','contact'];
