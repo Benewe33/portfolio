@@ -1,0 +1,4 @@
+Contact: mailto:contact@benindigitalhub.tech
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://portfolio.benindigitalhub.tech/.well-known/security.txt

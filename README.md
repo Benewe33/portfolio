@@ -34,3 +34,11 @@ Le bouton « CV » affiche pour l'instant un message de maquette. Pour le branch
 (par exemple `cv/Eboun-Benjamin-EWEDJE-CV.pdf`) puis remplacer le message par un lien `<a href="cv/..." download>`.
 
 © 2026 Eboun Benjamin EWEDJE
+
+## Sécurité
+
+- `vercel.json` : en-têtes de sécurité (CSP stricte sans script inline, HSTS, anti-clickjacking, nosniff, politique de référent et de permissions).
+- Le script du site est dans `assets/app.js` (généré à partir de la version de travail). Ne pas remettre de `<script>` inline dans `index.html` : la CSP le bloquerait.
+- Site 100 % statique : pas de formulaire, pas de base de données, pas de clé ni de mot de passe dans le dépôt.
+- `/.well-known/security.txt` : contact pour signaler une faille.
+- Images sans métadonnées EXIF (aucune position GPS).
